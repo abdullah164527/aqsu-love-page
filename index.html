@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For My Aqsuu 💖 — Abdullah's Jaan</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+  html,body{height:100%;overflow:hidden;}
+
+  body{
+    background: radial-gradient(ellipse at top, #2a0010 0%, #0a0000 70%, #000 100%);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+  }
+
+  /* ---------- Floating love-text background ---------- */
+  .bg-text{
+    position:absolute;
+    color:rgba(255,40,90,0.12);
+    font-family:'Dancing Script',cursive;
+    font-weight:700;
+    pointer-events:none;
+    user-select:none;
+    white-space:nowrap;
+    text-shadow:0 0 20px rgba(255,0,60,0.25);
+    animation: drift linear infinite;
+  }
+  @keyframes drift{
+    0%{ transform: translate(0,0) rotate(var(--r)); opacity:0;}
+    10%{ opacity:1;}
+    90%{ opacity:1;}
+    100%{ transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity:0;}
+  }
+
+  /* ---------- Floating hearts ---------- */
+  .floating-heart{
+    position:absolute;
+    bottom:-40px;
+    color:rgba(255,40,80,0.85);
+    animation: floatUp linear infinite;
+    pointer-events:none;
+    user-select:none;
+    text-shadow:0 0 12px rgba(255,0,60,0.9);
+    z-index:1;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(0);opacity:0;}
+    10%{opacity:1;}
+    90%{opacity:1;}
+    100%{transform:translateY(-110vh) rotate(360deg);opacity:0;}
+  }
+
+  /* ---------- Stars ---------- */
+  .star{
+    position:absolute;
+    width:2px;height:2px;
+    background:#fff;
+    border-radius:50%;
+    box-shadow:0 0 6px #fff;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:0.2;transform:scale(1);}
+    50%{opacity:1;transform:scale(1.4);}
+  }
+
+  /* ---------- Main container ---------- */
+  .container{
+    position:relative;
+    z-index:10;
+    text-align:center;
+    background: linear-gradient(145deg, rgba(80,0,20,0.55), rgba(20,0,5,0.75));
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border:1px solid rgba(255,60,100,0.4);
+    padding:50px 40px;
+    border-radius:30px;
+    width:92%;
+    max-width:600px;
+    box-shadow:
+      0 20px 60px rgba(255,0,60,0.35),
+      inset 0 0 30px rgba(255,0,60,0.1),
+      0 0 80px rgba(255,0,80,0.25);
+    animation: floatCard 6s ease-in-out infinite, glowPulse 3s ease-in-out infinite;
+    max-height:92vh;
+    overflow-y:auto;
+  }
+  .container::-webkit-scrollbar{width:6px;}
+  .container::-webkit-scrollbar-thumb{background:rgba(255,0,60,0.5);border-radius:10px;}
+
+  @keyframes floatCard{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+  }
+  @keyframes glowPulse{
+    0%,100%{box-shadow:0 20px 60px rgba(255,0,60,0.35), inset 0 0 30px rgba(255,0,60,0.1);}
+    50%{box-shadow:0 25px 80px rgba(255,0,90,0.6), inset 0 0 40px rgba(255,0,80,0.25);}
+  }
+
+  h1{
+    font-family:'Dancing Script',cursive;
+    color:#ff3366;
+    font-size:48px;
+    margin-bottom:8px;
+    text-shadow:0 0 25px rgba(255,0,80,0.9);
+    animation: shimmer 2.5s ease-in-out infinite;
+  }
+  .sub{
+    font-size:14px;
+    color:#ff8aa3;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-bottom:25px;
+  }
+  @keyframes shimmer{
+    0%,100%{filter:drop-shadow(0 0 8px #ff003c);}
+    50%{filter:drop-shadow(0 0 22px #ff5577);}
+  }
+
+  .morning{
+    font-size:24px;
+    margin-bottom:20px;
+    color:#ffc3d1;
+    font-style:italic;
+    min-height:32px;
+    font-family:'Dancing Script',cursive;
+    font-weight:700;
+  }
+  .typing::after{
+    content:'|';animation:blink 0.7s infinite;color:#ff5577;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .question{
+    font-size:22px;
+    margin-bottom:28px;
+    color:#fff;
+    font-weight:500;
+  }
+
+  .btn-row{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-bottom:10px;
+  }
+
+  button{
+    position:relative;
+    overflow:hidden;
+    padding:14px 28px;
+    border:none;
+    border-radius:50px;
+    font-size:16px;
+    cursor:pointer;
+    transition: all 0.35s cubic-bezier(.2,.9,.3,1.4);
+    font-weight:600;
+    letter-spacing:0.5px;
+    font-family:'Poppins',sans-serif;
+  }
+  .good{background:linear-gradient(135deg,#ff003c,#ff5577);color:white;box-shadow:0 8px 25px rgba(255,0,60,0.55);}
+  .bad{background:linear-gradient(135deg,#fff,#ffd6e0);color:#c40036;box-shadow:0 8px 25px rgba(255,255,255,0.25);}
+  .happy{background:linear-gradient(135deg,#ffb400,#ff7a00);color:#fff;box-shadow:0 8px 25px rgba(255,140,0,0.5);}
+  .sad{background:linear-gradient(135deg,#5c6bc0,#7986cb);color:#fff;box-shadow:0 8px 25px rgba(80,90,180,0.5);}
+  .snap{background:linear-gradient(135deg,#ffce00,#fff200);color:#222;box-shadow:0 8px 25px rgba(255,210,0,0.5);}
+  .kiss{background:linear-gradient(135deg,#ff3b6b,#ff95aa);color:#fff;box-shadow:0 8px 25px rgba(255,80,120,0.5);}
+  .reset{background:transparent;color:#ff8aa3;border:1px solid #ff8aa3;}
+
+  button:hover{transform:translateY(-4px) scale(1.06);filter:brightness(1.1);}
+  button:active{transform:scale(0.95);}
+
+  .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,0.5);transform:scale(0);animation:rip 0.6s linear;pointer-events:none;}
+  @keyframes rip{to{transform:scale(4);opacity:0;}}
+
+  /* ---------- Steps ---------- */
+  .step{
+    display:none;
+    animation: fadeStep 0.6s ease;
+  }
+  .step.active{display:block;}
+  @keyframes fadeStep{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  .heart{
+    font-size:70px;
+    display:inline-block;
+    color:#ff003c;
+    animation: heartbeat 1.2s infinite;
+    margin-bottom:10px;
+    text-shadow:0 0 25px rgba(255,0,50,0.9);
+  }
+  @keyframes heartbeat{
+    0%,100%{transform:scale(1);}
+    25%{transform:scale(1.3);}
+    40%{transform:scale(1);}
+    60%{transform:scale(1.3);}
+    80%{transform:scale(1);}
+  }
+
+  .msg{
+    font-size:19px;
+    line-height:1.6;
+    color:#ffd1dc;
+    margin:15px 0;
+  }
+
+  /* ---------- Snap & Kiss boxes ---------- */
+  .snap-box{
+    margin:20px auto;
+    width:200px;height:260px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#ffce00,#ff9d00);
+    display:flex;align-items:center;justify-content:center;
+    font-size:80px;
+    box-shadow:0 10px 30px rgba(255,180,0,0.6);
+    animation: pop 0.6s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  @keyframes pop{
+    0%{transform:scale(0) rotate(-30deg);}
+    70%{transform:scale(1.15) rotate(5deg);}
+    100%{transform:scale(1) rotate(0);}
+  }
+  .snap-row{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;}
+  .snap-box small{
+    position:absolute;
+    bottom:8px;
+    font-size:12px;color:#222;font-weight:700;letter-spacing:1px;
+  }
+
+  .kiss-mark{
+    font-size:120px;
+    display:inline-block;
+    animation: kissPop 1.2s ease infinite;
+  }
+  @keyframes kissPop{
+    0%,100%{transform:scale(1) rotate(-10deg);}
+    50%{transform:scale(1.25) rotate(10deg);}
+  }
+
+  /* ---------- Cat surprise ---------- */
+  .cat-stage{
+    margin-top:20px;
+    position:relative;
+    padding:20px;
+    border-radius:20px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,0,80,0.1));
+    border:1px dashed rgba(255,100,140,0.5);
+    animation: pop 0.8s ease;
+  }
+  .cat-label{
+    font-family:'Dancing Script',cursive;
+    font-size:32px;
+    color:#ffce00;
+    text-shadow:0 0 15px rgba(255,200,0,0.7);
+    margin-bottom:10px;
+  }
+  .cat{
+    font-size:120px;
+    display:inline-block;
+    animation: catBounce 1.5s ease-in-out infinite;
+    filter: drop-shadow(0 8px 15px rgba(0,0,0,0.5));
+  }
+  @keyframes catBounce{
+    0%,100%{transform:translateY(0) rotate(-5deg);}
+    50%{transform:translateY(-15px) rotate(5deg);}
+  }
+
+  /* ---------- Click burst ---------- */
+  .burst-heart{
+    position:fixed;pointer-events:none;font-size:24px;
+    animation:burst 1s ease-out forwards;z-index:9999;
+  }
+  @keyframes burst{
+    0%{transform:translate(0,0) scale(1);opacity:1;}
+    100%{transform:translate(var(--x),var(--y)) scale(0.3);opacity:0;}
+  }
+
+  /* ---------- Confetti ---------- */
+  .confetti{
+    position:fixed;top:-10px;width:10px;height:14px;
+    z-index:9998;pointer-events:none;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall{
+    to{transform: translateY(110vh) rotate(720deg); opacity:0;}
+  }
+
+  /* ---------- Music toggle ---------- */
+  .music-btn{
+    position:fixed;
+    top:18px;right:18px;
+    background:rgba(255,0,60,0.2);
+    border:1px solid rgba(255,80,120,0.6);
+    color:#fff;
+    width:46px;height:46px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:20px;
+    z-index:1000;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+  }
+  .music-btn:hover{background:rgba(255,0,60,0.5);transform:scale(1.1);}
+
+  @media(max-width:500px){
+    h1{font-size:36px;}
+    .morning{font-size:20px;}
+    .question{font-size:18px;}
+    button{font-size:14px;padding:12px 20px;}
+    .container{padding:35px 22px;}
+    .cat{font-size:90px;}
+    .snap-box{width:160px;height:210px;font-size:60px;}
+  }
+</style>
+</head>
+
+<body>
+
+<button class="music-btn" id="musicBtn" title="Play music">🎵</button>
+
+<div class="container">
+
+  <!-- STEP 1 -->
+  <div class="step active" id="step1">
+    <h1>💖 Aqsuu 💖</h1>
+    <div class="sub">A Love Letter From Abdullah</div>
+    <div class="morning typing" id="morning"></div>
+    <div class="question">Kasi hyn meri jaan? 💕</div>
+    <div class="btn-row">
+      <button class="good" onclick="next(event,'step2')">Thk Hu ❤️</button>
+      <button class="bad" onclick="next(event,'step2bad')">Thk Nahi Hu 😒</button>
+    </div>
+  </div>
+
+  <!-- STEP 2 (Good) -->
+  <div class="step" id="step2">
+    <div class="heart">❤️</div>
+    <div class="msg">Allah ka shukar meri jaan thk hy 🥰<br>Ab ye btao… kya tum <b>khush</b> hu ya <b>udaas</b>? 💭</div>
+    <div class="btn-row">
+      <button class="happy" onclick="next(event,'happy')">Khush Hu 😄</button>
+      <button class="sad" onclick="next(event,'sad')">Udaas Hu 🥺</button>
+    </div>
+    <div style="margin-top:14px;"><button class="reset" onclick="reset()">⟵ Wapis</button></div>
+  </div>
+
+  <!-- STEP 2 (Bad) -->
+  <div class="step" id="step2bad">
+    <div class="heart">💔</div>
+    <div class="msg">Awww meri jaan 🥺❤️<br>Bta to sahi, kya hua? Khush hu ya udaas?</div>
+    <div class="btn-row">
+      <button class="happy" onclick="next(event,'happy')">Khush Hu 😄</button>
+      <button class="sad" onclick="next(event,'sad')">Udaas Hu 🥺</button>
+    </div>
+    <div style="margin-top:14px;"><button class="reset" onclick="reset()">⟵ Wapis</button></div>
+  </div>
+
+  <!-- HAPPY -->
+  <div class="step" id="happy">
+    <div class="heart">😍</div>
+    <div class="msg">Yayyy meri jaan khush hy! 🎉<br>To shart ke mutabiq mujhe <b>1 pyari c snap</b> bhejo abhi 📸💕</div>
+    <div class="btn-row">
+      <button class="snap" onclick="sendSnap(event,1)">📸 Send 1 Snap</button>
+    </div>
+    <div id="happyResult"></div>
+    <div style="margin-top:14px;"><button class="reset" onclick="reset()">⟵ Start Over</button></div>
+  </div>
+
+  <!-- SAD -->
+  <div class="step" id="sad">
+    <div class="heart">🥺</div>
+    <div class="msg">Meri jaan udaas? Bilkul ni chalega 🥹<br>Ab tum mujhe <b>2 snaps</b> aur ek <b>pyari c kiss</b> bhejo, phir hi maano ga main 😘💖</div>
+    <div class="btn-row">
+      <button class="snap" onclick="sendSnap(event,2)">📸 Send 2 Snaps</button>
+      <button class="kiss" onclick="sendKiss(event)">💋 Send a Kiss</button>
+    </div>
+    <div id="sadResult"></div>
+    <div style="margin-top:14px;"><button class="reset" onclick="reset()">⟵ Start Over</button></div>
+  </div>
+
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946bc6f9c5.mp3?filename=romantic-piano-117432.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ---------- Typing effect ---------- */
+const morningText = "Good Morning Meri Pyari C Jaan 🌹❤️🥺";
+const morningEl = document.getElementById("morning");
+let ti = 0;
+(function typeText(){
+  if(ti < morningText.length){
+    morningEl.textContent += morningText.charAt(ti++);
+    setTimeout(typeText, 65);
+  } else morningEl.classList.remove("typing");
+})();
+
+/* ---------- Background floating love-text ---------- */
+const loveNames = [
+  "Abdullah ki Pyari C Jaan",
+  "My Sweet Heart",
+  "Meri Cutie Pie",
+  "Meri Bestuu",
+  "Meri Darling",
+  "Meri Jaan",
+  "My Queen 👑",
+  "Aqsuu ❤️",
+  "Meri Zindagi",
+  "My Forever",
+  "Meri Pari",
+  "Sirf Meri",
+  "My Love",
+  "Meri Sanam",
+  "Dil Ki Rani",
+  "Meri Chand",
+  "My Soulmate",
+  "Meri Princess",
+  "Pyaari Pyaari Aqsa",
+  "Meri Jaan-e-Jaan"
+];
+
+function spawnBgText(){
+  const t = document.createElement("div");
+  t.className = "bg-text";
+  t.textContent = loveNames[Math.floor(Math.random()*loveNames.length)];
+  t.style.left = Math.random()*100 + "vw";
+  t.style.top  = Math.random()*100 + "vh";
+  t.style.fontSize = (22 + Math.random()*40) + "px";
+  const r = (Math.random()*60 - 30);
+  t.style.setProperty("--r", r+"deg");
+  t.style.setProperty("--dx", (Math.random()*200-100)+"px");
+  t.style.setProperty("--dy", (Math.random()*200-100)+"px");
+  t.style.animationDuration = (12 + Math.random()*10)+"s";
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 22000);
+}
+for(let k=0;k<8;k++) setTimeout(spawnBgText, k*400);
+setInterval(spawnBgText, 1200);
+
+/* ---------- Hearts background ---------- */
+const hearts = ["❤️","💕","💖","💗","💘","🌹","💝"];
+function spawnHeart(){
+  const h = document.createElement("div");
+  h.className = "floating-heart";
+  h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+  h.style.left = Math.random()*100+"vw";
+  h.style.fontSize = (16 + Math.random()*28)+"px";
+  h.style.animationDuration = (6+Math.random()*8)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),14000);
+}
+setInterval(spawnHeart, 380);
+
+/* ---------- Stars ---------- */
+for(let i=0;i<60;i++){
+  const s = document.createElement("div");
+  s.className = "star";
+  s.style.left = Math.random()*100+"vw";
+  s.style.top = Math.random()*100+"vh";
+  s.style.animationDelay = Math.random()*3+"s";
+  document.body.appendChild(s);
+}
+
+/* ---------- Steps ---------- */
+function ripple(e){
+  const btn = e.currentTarget;
+  const c = document.createElement("span");
+  const d = Math.max(btn.clientWidth, btn.clientHeight);
+  c.style.width = c.style.height = d+"px";
+  c.style.left = (e.clientX - btn.getBoundingClientRect().left - d/2)+"px";
+  c.style.top  = (e.clientY - btn.getBoundingClientRect().top  - d/2)+"px";
+  c.className="ripple";
+  btn.appendChild(c);
+  setTimeout(()=>c.remove(),600);
+}
+
+function next(e, id){
+  ripple(e);
+  heartBurst(e.clientX, e.clientY);
+  document.querySelectorAll(".step").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function reset(){
+  document.querySelectorAll(".step").forEach(s=>s.classList.remove("active"));
+  document.getElementById("step1").classList.add("active");
+  document.getElementById("happyResult").innerHTML = "";
+  document.getElementById("sadResult").innerHTML  = "";
+  happyDone = false; sadSnapsDone = false; sadKissDone = false;
+}
+
+/* ---------- Heart burst ---------- */
+function heartBurst(x,y){
+  for(let n=0;n<14;n++){
+    const h = document.createElement("div");
+    h.className="burst-heart";
+    h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.left = x+"px"; h.style.top=y+"px";
+    const a = (Math.PI*2)*(n/14);
+    const dist = 80+Math.random()*60;
+    h.style.setProperty("--x", Math.cos(a)*dist+"px");
+    h.style.setProperty("--y", Math.sin(a)*dist+"px");
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1000);
+  }
+}
+
+/* ---------- Confetti ---------- */
+function confetti(){
+  const colors = ["#ff003c","#ff5577","#ffce00","#fff","#ff95aa","#ff7a00"];
+  for(let i=0;i<80;i++){
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*100+"vw";
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration = (2+Math.random()*3)+"s";
+    c.style.transform = `rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5500);
+  }
+}
+
+/* ---------- Snap & Kiss ---------- */
+let happyDone=false, sadSnapsDone=false, sadKissDone=false;
+
+function sendSnap(e, count){
+  ripple(e);
+  heartBurst(e.clientX, e.clientY);
+  confetti();
+
+  const targetId = count===1 ? "happyResult" : "sadResult";
+  const target = document.getElementById(targetId);
+
+  let snapsHTML = '<div class="snap-row">';
+  for(let i=0;i<count;i++){
+    const emojis = ["📸","🤳","😊","🥰","💕","🌷"];
+    snapsHTML += `<div class="snap-box">${emojis[Math.floor(Math.random()*emojis.length)]}<small>SNAP ${i+1}</small></div>`;
+  }
+  snapsHTML += '</div><div class="msg">Aaaa kitni pyari snap hy meri jaan ki 😍🥹</div>';
+  target.innerHTML = snapsHTML;
+
+  if(count===1){ happyDone=true; checkCat("happy"); }
+  else{ sadSnapsDone=true; checkCat("sad"); }
+}
+
+function sendKiss(e){
+  ripple(e);
+  heartBurst(e.clientX, e.clientY);
+  const target = document.getElementById("sadResult");
+  const existing = target.innerHTML;
+  target.innerHTML = existing + `
+    <div style="margin-top:18px;">
+      <div class="kiss-mark">💋</div>
+      <div class="msg">Ye kiss seedha mere dil pe lagi hy ❤️‍🔥<br>Ab smile lazmi karni hy meri jaan 🥰</div>
+    </div>`;
+  sadKissDone=true;
+  checkCat("sad");
+}
+
+function checkCat(mode){
+  if(mode==="happy" && happyDone) showCat("happyResult");
+  if(mode==="sad" && sadSnapsDone && sadKissDone) showCat("sadResult");
+}
+
+function showCat(targetId){
+  confetti();
+  const target = document.getElementById(targetId);
+  target.innerHTML += `
+    <div class="cat-stage">
+      <div class="cat-label">Aqsa Motii 😂</div>
+      <div class="cat">🐱</div>
+      <div class="msg" style="margin-top:8px;">Surprise meri jaan!! 🎉<br>Ye lo aap ki cute c billi 😹❤️<br><span style="color:#ff8aa3;font-style:italic;">Bilkul aap jesi pyari… aur thoraa thoraa motiii 🤭</span></div>
+    </div>`;
+}
+
+/* ---------- Click anywhere creates hearts ---------- */
+document.addEventListener("click",(e)=>{
+  if(e.target.closest("button")) return;
+  heartBurst(e.clientX,e.clientY);
+});
+
+/* ---------- Music ---------- */
+const music = document.getElementById("bgMusic");
+const mBtn = document.getElementById("musicBtn");
+let playing=false;
+mBtn.addEventListener("click",()=>{
+  if(!playing){ music.play().catch(()=>{}); mBtn.textContent="🔊"; playing=true; }
+  else{ music.pause(); mBtn.textContent="🎵"; playing=false; }
+});
+</script>
+
+</body>
+</html>
